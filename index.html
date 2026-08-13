@@ -1,0 +1,1024 @@
+# אתר עם מערכת עריכה
+
+```html
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>האתר שלי</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --navy: #122238;
+  --gold: #c9a24b;
+  --cream: #faf8f2;
+  --text: #172234;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: white;
+}
+
+/* תפריט */
+
+.navbar {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  border-bottom: 1px solid #eee;
+  box-shadow: 0 2px 10px #00000008;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 100;
+}
+
+.brand {
+  background: var(--navy);
+  color: #e5c36f;
+  padding: 15px 25px;
+  border-radius: 14px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.logo {
+  font-size: 34px;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+  gap: 45px;
+}
+
+.menu a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 19px;
+}
+
+/* אזור ראשי */
+
+.hero {
+  max-width: 1400px;
+  margin: auto;
+  padding: 40px 5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.hero-text {
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  color: var(--gold);
+  background: #fffaf0;
+  border: 1px solid #ead9ad;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 58px;
+  line-height: 1.1;
+}
+
+h1 span {
+  display: block;
+  color: var(--gold);
+}
+
+.description {
+  font-size: 21px;
+  line-height: 1.7;
+  margin: 25px auto;
+  max-width: 650px;
+}
+
+.description strong {
+  display: block;
+}
+
+/* כפתורים */
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.button {
+  padding: 18px 25px;
+  border-radius: 11px;
+  text-decoration: none;
+  font-size: 19px;
+  min-width: 250px;
+  text-align: center;
+}
+
+.whatsapp {
+  background: var(--navy);
+  color: #e5c36f;
+}
+
+.email {
+  border: 1px solid #555;
+  color: var(--text);
+}
+
+.contact {
+  direction: ltr;
+  font-size: 18px;
+}
+
+/* תמונה */
+
+.profile-card {
+  background: var(--navy);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px #0002;
+  max-width: 530px;
+  margin: auto;
+}
+
+.profile-image {
+  width: 100%;
+  height: 590px;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-bottom {
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+.profile-name {
+  color: #e5c36f;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+/* יתרונות */
+
+.features {
+  background: var(--cream);
+  padding: 35px 7%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  gap: 20px;
+}
+
+.feature-icon {
+  color: var(--gold);
+  font-size: 40px;
+}
+
+.feature h3 {
+  font-size: 21px;
+  margin: 8px;
+}
+
+.feature p {
+  font-size: 17px;
+}
+
+/* אזורים */
+
+.section {
+  padding: 55px 7%;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 38px;
+  margin-bottom: 25px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.service {
+  padding: 25px;
+  border: 1px solid #e5e1d7;
+  border-radius: 14px;
+}
+
+.service h3 {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+/* פאנל עריכה */
+
+#editor {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+
+.editor-box {
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 20px 60px #0005;
+}
+
+.editor-box h2 {
+  margin-bottom: 20px;
+  color: var(--navy);
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+.field label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.editor-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.editor-buttons button {
+  flex: 1;
+  padding: 14px;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.save {
+  background: var(--navy);
+  color: white;
+}
+
+.close {
+  background: #eee;
+}
+
+/* כפתור עריכה */
+
+.edit-button {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  background: var(--navy);
+  color: #e5c36f;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 22px;
+  font-size: 17px;
+  cursor: pointer;
+  z-index: 500;
+  box-shadow: 0 5px 20px #0003;
+}
+
+/* מובייל */
+
+@media(max-width:900px) {
+
+  .navbar {
+    height: auto;
+    padding: 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .menu {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    order: -1;
+  }
+
+  .features {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .services {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width:600px) {
+
+  h1 {
+    font-size: 40px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .menu {
+    gap: 12px;
+  }
+
+  .menu a {
+    font-size: 14px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- תפריט -->
+
+<nav class="navbar">
+
+  <div class="brand" id="brand">
+    פתרונות פשוטים. מחיר נגיש.
+  </div>
+
+  <div class="menu">
+    <a href="#services">השירותים שלי</a>
+    <a href="#contact">צור קשר</a>
+    <a href="#how">איך זה עובד?</a>
+  </div>
+
+  <div class="logo">
+    &lt;/&gt;
+  </div>
+
+</nav>
+
+
+<!-- אזור ראשי -->
+
+<section class="hero">
+
+  <div class="hero-text">
+
+    <div class="badge" id="badge">
+      תוכנות פשוטות במחיר משתלם
+    </div>
+
+    <h1 id="title">
+      תוכנה פשוטה שצריך?
+      <span id="subtitle">
+        אני בונה לכם – בזול.
+      </span>
+    </h1>
+
+    <p class="description" id="description">
+      אני בונה תוכנות ואתרים פשוטים,
+      דפי מידע, דפי תרומה ומערכות קטנות
+      במחיר הוגן ושירות אישי.
+
+      <strong>
+        אתם מקבלים בדיוק מה שאתם צריכים – בלי לשלם יותר.
+      </strong>
+    </p>
+
+    <div class="buttons">
+
+      <a
+        id="whatsapp"
+        class="button whatsapp"
+        href="https://wa.me/380661023879"
+        target="_blank"
+      >
+        ☎️ דברו איתי ב-WhatsApp
+      </a>
+
+      <a
+        id="email"
+        class="button email"
+        href="mailto:wilhelmshe@gmail.com"
+      >
+        ✉️ שלחו לי מייל
+      </a>
+
+    </div>
+
+    <div class="contact" id="contactInfo">
+      ☎️ +380 66 102 3879
+      &nbsp; | &nbsp;
+      ✉️ wilhelmshe@gmail.com
+    </div>
+
+  </div>
+
+
+  <!-- תמונה -->
+
+  <div class="profile-card">
+
+    <img
+      id="profileImage"
+      class="profile-image"
+      src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85"
+      alt="תמונה"
+    >
+
+    <div class="profile-bottom">
+
+      <div
+        id="profileName"
+        class="profile-name"
+      >
+        שמוליק וילהלם
+      </div>
+
+      <div id="profileRole">
+        שם מקצועי
+      </div>
+
+      <div id="profileHandle">
+        she.wili.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- יתרונות -->
+
+<section class="features">
+
+  <div class="feature">
+    <div class="feature-icon">$</div>
+    <h3>מחיר נגיש</h3>
+    <p>פתרונות פשוטים<br>במחיר שווה לכל כיס</p>
+  </div>
+
+  <div class="feature">
+    <div class="feature-icon">◷</div>
+    <h3>מהיר ויעיל</h3>
+    <p>זמן עבודה קצר<br>ותוצאה איכותית</p>
+  </div>
+
+  <div class="feature">
+    <div class="feature-icon">♡</div>
+    <h3>שירות אישי</h3>
+    <p>יחס אישי והתאמה לצרכים שלך</p>
+  </div>
+
+  <div class="feature">
+    <div class="feature-icon">✓</div>
+    <h3>אמין ומקצועי</h3>
+    <p>עבודה מדויקת ושקיפות מלאה</p>
+  </div>
+
+</section>
+
+
+<!-- שירותים -->
+
+<section class="section" id="services">
+
+  <h2>מה אני יכול לבנות עבורכם?</h2>
+
+  <div class="services">
+
+    <div class="service">
+      <h3>🌐 אתר פשוט</h3>
+      <p>אתר תדמית או דף נחיתה.</p>
+    </div>
+
+    <div class="service">
+      <h3>💻 תוכנה מותאמת</h3>
+      <p>תוכנה קטנה בדיוק לפי הצורך.</p>
+    </div>
+
+    <div class="service">
+      <h3>📱 מערכת לטלפון</h3>
+      <p>אתר שמתאים גם למחשב וגם לטלפון.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- איך זה עובד -->
+
+<section class="section" id="how">
+
+  <h2>איך זה עובד?</h2>
+
+  <p style="font-size:20px">
+    פונים אליי → מסבירים מה צריך →
+    מקבלים הצעה → אני בונה → מקבלים את התוצאה.
+  </p>
+
+</section>
+
+
+<!-- צור קשר -->
+
+<section class="section" id="contact">
+
+  <h2>רוצים להתחיל?</h2>
+
+  <div class="buttons">
+
+    <a
+      class="button whatsapp"
+      href="https://wa.me/380661023879"
+      target="_blank"
+    >
+      ☎️ WhatsApp
+    </a>
+
+    <a
+      class="button email"
+      href="mailto:wilhelmshe@gmail.com"
+    >
+      ✉️ Email
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- כפתור עריכה -->
+
+<button
+  class="edit-button"
+  onclick="openEditor()"
+>
+  ✏️ עריכת האתר
+</button>
+
+
+<!-- חלון עריכה -->
+
+<div id="editor">
+
+  <div class="editor-box">
+
+    <h2>
+      ✏️ עריכת האתר
+    </h2>
+
+
+    <div class="field">
+      <label>כותרת האתר</label>
+      <input id="editBrand">
+    </div>
+
+
+    <div class="field">
+      <label>תגית קטנה</label>
+      <input id="editBadge">
+    </div>
+
+
+    <div class="field">
+      <label>כותרת ראשית</label>
+      <input id="editTitle">
+    </div>
+
+
+    <div class="field">
+      <label>כותרת זהובה</label>
+      <input id="editSubtitle">
+    </div>
+
+
+    <div class="field">
+      <label>תיאור</label>
+      <textarea id="editDescription"></textarea>
+    </div>
+
+
+    <div class="field">
+      <label>שם</label>
+      <input id="editName">
+    </div>
+
+
+    <div class="field">
+      <label>שם מקצועי</label>
+      <input id="editRole">
+    </div>
+
+
+    <div class="field">
+      <label>מספר WhatsApp</label>
+      <input id="editPhone">
+    </div>
+
+
+    <div class="field">
+      <label>כתובת מייל</label>
+      <input id="editEmail">
+    </div>
+
+
+    <div class="field">
+
+      <label>
+        🖼️ החלפת תמונה
+      </label>
+
+      <input
+        type="file"
+        id="imageUpload"
+        accept="image/*"
+      >
+
+    </div>
+
+
+    <div class="editor-buttons">
+
+      <button
+        class="save"
+        onclick="saveChanges()"
+      >
+        💾 שמור שינויים
+      </button>
+
+      <button
+        class="close"
+        onclick="closeEditor()"
+      >
+        סגור
+      </button>
+
+    </div>
+
+
+    <button
+      onclick="publishSite()"
+      style="
+        width:100%;
+        margin-top:12px;
+        padding:15px;
+        border:0;
+        border-radius:9px;
+        background:#c9a24b;
+        color:white;
+        font-size:17px;
+        cursor:pointer;
+      "
+    >
+      🚀 פרסום האתר
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   פתיחת מערכת העריכה
+========================= */
+
+function openEditor() {
+
+  document.getElementById("editBrand").value =
+    document.getElementById("brand").innerText;
+
+  document.getElementById("editBadge").value =
+    document.getElementById("badge").innerText;
+
+  document.getElementById("editTitle").value =
+    document.getElementById("title").childNodes[0].textContent.trim();
+
+  document.getElementById("editSubtitle").value =
+    document.getElementById("subtitle").innerText;
+
+  document.getElementById("editDescription").value =
+    document.getElementById("description").innerText;
+
+  document.getElementById("editName").value =
+    document.getElementById("profileName").innerText;
+
+  document.getElementById("editRole").value =
+    document.getElementById("profileRole").innerText;
+
+  document.getElementById("editPhone").value =
+    localStorage.getItem("phone") || "380661023879";
+
+  document.getElementById("editEmail").value =
+    localStorage.getItem("email") || "wilhelmshe@gmail.com";
+
+  document.getElementById("editor").style.display = "flex";
+}
+
+
+/* =========================
+   סגירת עריכה
+========================= */
+
+function closeEditor() {
+
+  document.getElementById("editor").style.display = "none";
+
+}
+
+
+/* =========================
+   שמירת השינויים
+========================= */
+
+function saveChanges() {
+
+  const brand =
+    document.getElementById("editBrand").value;
+
+  const badge =
+    document.getElementById("editBadge").value;
+
+  const title =
+    document.getElementById("editTitle").value;
+
+  const subtitle =
+    document.getElementById("editSubtitle").value;
+
+  const description =
+    document.getElementById("editDescription").value;
+
+  const name =
+    document.getElementById("editName").value;
+
+  const role =
+    document.getElementById("editRole").value;
+
+  const phone =
+    document.getElementById("editPhone").value;
+
+  const email =
+    document.getElementById("editEmail").value;
+
+
+  document.getElementById("brand").innerText = brand;
+
+  document.getElementById("badge").innerText = badge;
+
+  document.getElementById("title").childNodes[0].textContent =
+    title + " ";
+
+  document.getElementById("subtitle").innerText =
+    subtitle;
+
+  document.getElementById("description").innerHTML =
+    description.replace(/\n/g, "<br>");
+
+  document.getElementById("profileName").innerText =
+    name;
+
+  document.getElementById("profileRole").innerText =
+    role;
+
+
+  localStorage.setItem("brand", brand);
+  localStorage.setItem("badge", badge);
+  localStorage.setItem("title", title);
+  localStorage.setItem("subtitle", subtitle);
+  localStorage.setItem("description", description);
+  localStorage.setItem("name", name);
+  localStorage.setItem("role", role);
+  localStorage.setItem("phone", phone);
+  localStorage.setItem("email", email);
+
+
+  updateContact(phone, email);
+
+
+  alert("השינויים נשמרו בהצלחה!");
+
+
+  closeEditor();
+}
+
+
+/* =========================
+   WhatsApp + מייל
+========================= */
+
+function updateContact(phone, email) {
+
+  document.getElementById("whatsapp").href =
+    "https://wa.me/" + phone.replace(/\D/g, "");
+
+  document.getElementById("email").href =
+    "mailto:" + email;
+
+  document.getElementById("contactInfo").innerText =
+    "☎️ " + phone + " | ✉️ " + email;
+
+}
+
+
+/* =========================
+   החלפת תמונה
+========================= */
+
+document
+.getElementById("imageUpload")
+.addEventListener("change", function(event) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+
+    const image =
+      document.getElementById("profileImage");
+
+    image.src = e.target.result;
+
+    localStorage.setItem(
+      "profileImage",
+      e.target.result
+    );
+
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+
+/* =========================
+   טעינת שינויים
+========================= */
+
+function loadChanges() {
+
+  const fields = [
+    ["brand", "brand"],
+    ["badge", "badge"],
+    ["title", "title"],
+    ["subtitle", "subtitle"],
+    ["description", "description"],
+    ["name", "profileName"],
+    ["role", "profileRole"]
+  ];
+
+
+  fields.forEach(function(item) {
+
+    const saved =
+      localStorage.getItem(item[0]);
+
+    if (saved) {
+
+      if (item[1] === "title") {
+
+        document
+          .getElementById("title")
+          .childNodes[0]
+          .textContent = saved + " ";
+
+      } else {
+
+        document
+          .getElementById(item[1])
+          .innerText = saved;
+
+      }
+
+    }
+
+  });
+
+
+  const phone =
+    localStorage.getItem("phone");
+
+  const email =
+    localStorage.getItem("email");
+
+
+  if (phone || email) {
+
+    updateContact(
+      phone || "380661023879",
+      email || "wilhelmshe@gmail.com"
+    );
+
+  }
+
+
+  const savedImage =
+    localStorage.getItem("profileImage");
+
+  if (savedImage) {
+
+    document
+      .getElementById("profileImage")
+      .src = savedImage;
+
+  }
+
+}
+
+
+/* =========================
+   פרסום
+========================= */
+
+function publishSite() {
+
+  alert(
+    "האתר מוכן לפרסום!\\n\\n" +
+    "בשלב הבא נחבר אותו לשירות אחסון " +
+    "וניצור לך כתובת אינטרנט אמיתית שאפשר לשלוח לאנשים."
+  );
+
+}
+
+
+loadChanges();
+
+</script>
+
+</body>
+</html>
+```
